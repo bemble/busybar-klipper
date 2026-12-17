@@ -1,0 +1,104 @@
+{
+  "format_version": 1,
+  "version": 1,
+  "fields": {
+    "printers": {
+      "type": "group",
+      "label": "Printers",
+      "fields": {
+        "host1": {
+          "type": "string",
+          "label": "Host 1",
+          "description": "Moonraker address of printer 1: IP or hostname, with :port if not 80 (e.g. 192.168.1.104 or 192.168.1.104:7125). Empty = unused.",
+          "default": "",
+          "max_length": 64
+        },
+        "name1": {
+          "type": "string",
+          "label": "Name 1",
+          "description": "Name shown for printer 1. Empty = the printer's hostname.",
+          "default": "",
+          "max_length": 16
+        },
+        "host2": {
+          "type": "string",
+          "label": "Host 2",
+          "description": "Moonraker address of printer 2. Empty = unused.",
+          "default": "",
+          "max_length": 64
+        },
+        "name2": {
+          "type": "string",
+          "label": "Name 2",
+          "description": "Name shown for printer 2. Empty = the printer's hostname.",
+          "default": "",
+          "max_length": 16
+        },
+        "host3": {
+          "type": "string",
+          "label": "Host 3",
+          "description": "Moonraker address of printer 3. Empty = unused.",
+          "default": "",
+          "max_length": 64
+        },
+        "name3": {
+          "type": "string",
+          "label": "Name 3",
+          "description": "Name shown for printer 3. Empty = the printer's hostname.",
+          "default": "",
+          "max_length": 16
+        }
+      }
+    },
+    "display": {
+      "type": "group",
+      "label": "Display",
+      "fields": {
+        "cycle": {
+          "type": "integer",
+          "label": "Cycle (s)",
+          "description": "With several printers: seconds each printer stays on screen. Start/Pause shows the next one.",
+          "default": 8,
+          "min": 3,
+          "max": 120,
+          "step": 1
+        },
+        "poll": {
+          "type": "integer",
+          "label": "Poll (s)",
+          "description": "Seconds between two status requests while a printer prints. Idle printers are asked 3 times less often.",
+          "default": 10,
+          "min": 5,
+          "max": 120,
+          "step": 5
+        }
+      }
+    },
+    "notify": {
+      "type": "group",
+      "label": "Alerts",
+      "fields": {
+        "mode": {
+          "type": "enum",
+          "label": "Alert",
+          "description": "When a print ends, pauses or fails: blink the status LEDs (green done, amber paused, red error), and optionally play a sound. Any button stops the alert.",
+          "default": "led_sound",
+          "options": [
+            { "value": "off", "label": "Off" },
+            { "value": "led", "label": "LED" },
+            { "value": "led_sound", "label": "LED+sound" }
+          ]
+        },
+        "duration": {
+          "type": "integer",
+          "label": "Alert (min)",
+          "description": "How long the alert repeats if no button is pressed.",
+          "default": 2,
+          "min": 1,
+          "max": 30,
+          "step": 1
+        }
+      }
+    }
+  }
+}
