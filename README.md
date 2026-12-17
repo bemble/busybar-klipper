@@ -127,6 +127,19 @@ that prints for 60 s and then reports "complete". Set a host to `<this computer'
 
 `tools/icons.py` writes the two icons in `src/appmeta/`.
 
+## Release
+
+GitHub Actions (`.github/workflows/`):
+
+- `ci.yml`: typecheck and build on every push to `main` and every pull request.
+- `release.yml`: on a tag `X.Y.Z`, builds `dev.bemble.klipper-status-X.Y.Z.tgz` and attaches it to the GitHub
+  release of that tag (created if needed, with the app's details and generated notes). The tag must equal
+  the `version` in `src/appmeta/manifest.json`.
+
+To release: set the same version in `src/appmeta/manifest.json` and `package.json`, commit, then
+`git tag X.Y.Z && git push origin X.Y.Z` (or create the release in the GitHub UI with a new tag `X.Y.Z`).
+The `.tgz` installs from the bar's web interface (Apps tab, Install app).
+
 ## Code
 
 - `src/main.ts`: settings, screen, buttons, rotation, alerts.
